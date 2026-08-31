@@ -74,6 +74,44 @@ along with this software (see the LICENSE.md file). If not, see
         ]]></resourceValue>
     </moqui.screen.ScreenThemeResource>
 
+    <!-- /uapps (unpoly) header navbar items: same sources as DEFAULT, adapted to Bootstrap 5 + light/dark -->
+    <moqui.screen.ScreenThemeResource screenThemeId="UNPOLY" sequenceNum="120" resourceTypeEnumId="STRT_HEADER_NAVBAR_ITEM">
+        <resourceValue><![CDATA[
+<#if ec.user.userId?has_content>
+<#assign noticeCounts = ec.service.sync().name("mantle.party.PartyServices.get#UserNoticeCounts").disableAuthz().call()>
+<#assign webRoot = ec.web.getWebappRootUrl(false, false)>
+<a href="${webRoot!""}/uapps/my/User/Notifications" data-bs-toggle="tooltip" data-bs-placement="bottom" title="${ec.l10n.localize("Notifications")}" class="btn btn-sm moqui-topbar__count-btn">
+    <i class="fa fa-info-circle"></i>
+    <span id="navbar_notification_count" class="moqui-topbar__count text-bg-info">${noticeCounts.notificationCount!"0"}</span>
+</a>
+<a href="${webRoot!""}/uapps/my/User/Messages/FindMessage?statusId=CeReceived&toPartyId=${ec.user.userAccount.partyId!}" data-bs-toggle="tooltip" data-bs-placement="bottom" title="${ec.l10n.localize("Messages")}" class="btn btn-sm moqui-topbar__count-btn">
+    <i class="fa fa-envelope"></i>
+    <span class="moqui-topbar__count text-bg-warning">${noticeCounts.messageCount!"0"}</span>
+</a>
+<a href="${webRoot!""}/uapps/my/User/Calendar/MyCalendar" data-bs-toggle="tooltip" data-bs-placement="bottom" title="${ec.l10n.localize("Events This Week")}" class="btn btn-sm moqui-topbar__count-btn">
+    <i class="fa fa-calendar"></i>
+    <span class="moqui-topbar__count text-bg-primary">${noticeCounts.eventCount!"0"}</span>
+</a>
+<a href="${webRoot!""}/uapps/my/User/Task/MyTasks" data-bs-toggle="tooltip" data-bs-placement="bottom" title="${ec.l10n.localize("Open Tasks")}" class="btn btn-sm moqui-topbar__count-btn">
+    <i class="fa fa-check"></i>
+    <span class="moqui-topbar__count text-bg-success">${noticeCounts.taskCount!"0"}</span>
+</a>
+</#if>
+<#if ec.factory.serverContainer?has_content>
+    <script>
+        var navbarNotificationListener = function(jsonObj, webSocket) {
+            if (jsonObj && jsonObj.persistOnSend === true) {
+                var countElement = $("#navbar_notification_count");
+                countElement.text((parseInt(countElement.text()) + 1).toString());
+            }
+            notificationClient.displayNotify(jsonObj, webSocket);
+        };
+        notificationClient.registerListener("ALL", navbarNotificationListener);
+    </script>
+</#if>
+        ]]></resourceValue>
+    </moqui.screen.ScreenThemeResource>
+
     <!-- /vapps (vuet) header plugins -->
     <moqui.screen.ScreenThemeResource screenThemeId="DEFAULT" sequenceNum="130" resourceTypeEnumId="STRT_HEADER_NAVBAR_COMP"
             resourceValue="/ssstatic/lib/MyAccountNav.js"/>
