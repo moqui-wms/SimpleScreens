@@ -1,0 +1,38 @@
+<!-- This software is in the public domain under CC0 1.0 Universal plus a Grant of Patent License. -->
+<template>
+    <span v-if="searchPath" class="bvt-quick-search">
+        <a-input v-model:value="queryString" size="small" :style="inputStyle" placeholder="Search or Lookup by ID"
+                 @pressEnter="goSearch">
+            <template #suffix>
+                <a-button type="text" size="small" class="bvt-quick-search-btn" @click="goSearch">
+                    <span class="fa fa-search"></span></a-button>
+            </template>
+        </a-input>
+    </span>
+</template>
+<script>
+export default {
+    name: 'QuickSearch',
+    data: function() { return { queryString:'' } },
+    computed: {
+        inputStyle: function() { return { width: (this.queryString && this.queryString.length > 0) ? '220px' : '160px' }; },
+        searchPath: function() {
+            var navMenuList = this.$root.navMenuList;
+            if (!navMenuList || navMenuList.length < 2) return null;
+            var curAppSubscreens = navMenuList[1].subscreens;
+            if (!curAppSubscreens) return null;
+            for (var i = 0; i < curAppSubscreens.length; i++) {
+                var curSs = curAppSubscreens[i];
+                if (curSs && curSs.name === 'QuickSearch') return curSs.path;
+            }
+            return null;
+        }
+    },
+    methods: {
+        goSearch: function() {
+            var url = this.searchPath + "?queryString=" + encodeURIComponent(this.queryString);
+            this.$root.setUrl(url);
+        }
+    }
+};
+</script>
