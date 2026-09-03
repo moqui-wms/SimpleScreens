@@ -24,6 +24,9 @@ along with this software (see the LICENSE.md file). If not, see
             <if condition="screenScheduled == null"><return error="true" message="Scheduled Find not found with ID ${screenScheduledId}"/></if>
             <if condition="screenScheduled.userId != ec.user.userId">
                 <return error="true" message="Scheduled Find with ID ${screenScheduledId} belongs to a different user"/></if>
+            <if condition="ec.context.containsKey('DeleteScreenScheduled')">
+                <service-call name="delete#moqui.screen.ScreenScheduled" in-map="[screenScheduledId:screenScheduledId]"/>
+                <return/></if>
             <if condition="cronSelected"><set field="cronExpression" from="cronSelected"/></if>
             <script>
                 if (cronExpression) {
@@ -89,6 +92,7 @@ along with this software (see the LICENSE.md file). If not, see
             <field name="emailSubject"><default-field><text-line size="60"/></default-field></field>
 
             <field name="submitButton"><default-field><submit text="Update"/></default-field></field>
+            <field name="DeleteScreenScheduled"><default-field title=""><submit text="Delete" type="danger"/></default-field></field>
         </form-single>
     </widgets>
 </screen>
