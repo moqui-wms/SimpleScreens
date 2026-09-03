@@ -92,7 +92,6 @@ along with this software (see the LICENSE.md file). If not, see
             <field name="emailSubject"><default-field><text-line size="60"/></default-field></field>
 
             <field name="submitButton"><default-field><submit text="Update"/></default-field></field>
-            <field name="DeleteScreenScheduled"><default-field title=""><submit text="Delete" type="danger"/></default-field></field>
         </form-single>
     </widgets>
 </screen>

@@ -71,7 +71,12 @@ along with this software (see the LICENSE.md file). If not, see
 
             <field name="submitButton">
                 <header-field><submit text="Find"/></header-field>
-                <default-field><dynamic-dialog button-text="Update" id="UpdateScheduledFind" transition="EditScheduledFind"/></default-field>
+                <default-field>
+                    <dynamic-dialog button-text="Update" id="UpdateScheduledFind" transition="EditScheduledFind"/>
+                    <link url="EditScheduledFind/updateScreenScheduled" text="Delete" btn-type="danger"
+                            parameter-map="[screenScheduledId:screenScheduledId, DeleteScreenScheduled:'Y']"
+                            confirmation="Really delete scheduled find ${description}?"/>
+                </default-field>
             </field>
 
             <form-list-column><field-ref name="screenLink"/></form-list-column>
